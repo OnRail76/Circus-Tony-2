@@ -1,0 +1,44 @@
+CIRCUS TONY 2 — PANTALLA FINAL DEFINITIVA: TONY (ROJO) Y ZAK (AZUL) / SEGA MASTER SYSTEM
+Recursos gráficos nativos Mode 4, 256 x 192, 16 colores de CRAM.
+
+ending_tiles.bin   14336 bytes, 448 patrones de 8x8, 4bpp planar SMS.
+ending_map.bin      1536 bytes, 32x24 palabras little endian, con H/V flip.
+ending_palette.bin    16 bytes, CRAM SMS 00BBGGRR (paleta de fondo 0).
+ending.png          PNG indexado de 256x192; representa exactamente los binarios.
+ending_4x.png       Vista previa ampliada por vecino más próximo.
+original.png        Ilustración de partida.
+convert.py          Conversor reproducible (Python 3, Pillow, numpy).
+
+INTEGRACIÓN
+1. Apagar el display durante la transferencia de recursos. Mantener el VDP en
+   Mode 4 de 192 líneas y desactivar interrupciones de línea si procede.
+2. Copiar ending_tiles.bin a VRAM 0x0000; ocupa hasta 0x37FF inclusive.
+3. Configurar la tabla de nombres en VRAM 0x3800 (R2=0x0E en Mode 4 SMS)
+   y copiar ending_map.bin a 0x3800. Los 24 renglones visibles están completos.
+4. Copiar ending_palette.bin a CRAM 0x00; seleccionar paleta de fondo 0.
+5. Poner scroll X/Y a cero (R8/R9). Desactivar recorte izquierdo, bloqueo de
+   scroll y ocultar sprites. Si se usa SAT en 0x3F00 (R5=0x7E), escribir 0xD0
+   en la primera Y para terminar la lista (modo de 192 líneas).
+6. Encender el display. Reproducir la música de victoria desde el motor.
+
+La pantalla ocupa todos los 448 patrones bajo la tabla de nombres; reemplaza
+los gráficos de la fase anterior. No reservar tiles adicionales en esa zona.
+Al volver al título, recargar los recursos de título habituales.
+Datos gráficos totales: 15888 bytes. No incluye música ni código del juego.
+Verificación: se decodificaron los binarios y se compararon los 49152 píxeles
+con el PNG indexado. Coincidencia exacta. No probado en emulador ni consola.
+
+INTEGRACIÓN EN C / SDCC
+ct2_ending.h y ct2_ending.c contienen los mismos tres binarios como arrays
+const unsigned char. Añadir el .c al proyecto e incluir el .h donde se carga
+la pantalla. Usar las rutinas VDP de vuestro motor para copiar los arrays
+a los destinos indicados arriba. No enlazar también los .bin: son alternativas.
+Si el ROM está paginado, mantener el banco del recurso seleccionado durante
+las copias (o copiar por banco); los datos pueden ocupar casi un banco de 16 KiB.
+La música de victoria no forma parte del pack. El motor debe mantener su tick
+de sonido durante la pantalla de victoria y recargar los gráficos al salir.
+
+La paleta se ha reducido a 16 colores físicos de SMS y se han reutilizado
+patrones por similitud y simetría. Se ha redibujado el texto con fuente 5x7/8
+para preservar su legibilidad. El PNG original es la ilustración aprobada;
+el PNG nativo es la referencia de lo que realmente se carga al VDP.

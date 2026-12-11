@@ -1,0 +1,41 @@
+id,title,scene,region,bpm,frames,seconds,loop,bytes,max_writes
+00_title_jingle,Step Right In!,Arranque / logotipo,NTSC,156,202,3.367,False,498,11
+01_title,Welcome to the Cursed Circus,Menú principal,NTSC,148,2335,38.917,True,6396,11
+02_stage1,Smile or Die,Fase 1 — La gran carpa maldita,NTSC,168,2743,45.717,True,7545,11
+03_boss1,Crack of the Infernal Whip,"Bafomet, Rey Domador",NTSC,182,1899,31.65,True,6876,11
+04_stage2,Hellbound Express,Fase 2 — El tren de los condenados,NTSC,184,2504,41.733,True,8681,11
+05_boss2,Teeth on the Tracks,Locomotora Carnívora,NTSC,196,1763,29.383,True,6375,11
+06_stage3,Everybody Laugh!,Fase 3 — La feria de las pesadillas,NTSC,160,2880,48.0,True,7855,11
+07_boss3,The Last Laugh,"Grin, Rey Payaso",NTSC,188,1838,30.633,True,5226,11
+08_stage4,Above the Burning Big Top,Fase 4 — El circo de las alturas,NTSC,164,2810,46.833,True,9489,11
+09_boss4,The Guillotine March,El Gran Verdugo,NTSC,174,1986,33.1,True,7338,11
+10_stage5,Through the Laughing Void,Fase 5 — El circo dimensional,NTSC,180,2560,42.667,True,8296,11
+11_boss5,OCTOKING — The Abyss Has Teeth,"Jefe final: OCTOKING, Rey del Abismo",NTSC,192,2400,40.0,True,8869,11
+12_boss_warning,Something Wicked Comes,Aviso de jefe,NTSC,150,209,3.483,False,456,11
+13_stage_clear,Another Act Survived,Jefe derrotado / fase superada,NTSC,164,368,6.133,False,1000,11
+14_next_stage,On With the Show!,Cartel de fase siguiente,NTSC,180,257,4.283,False,661,11
+15_game_over,No More Applause,Game over,NTSC,112,531,8.85,False,1181,11
+16_continue,One Last Ticket,Continue / cuenta atrás,NTSC,144,800,13.333,True,1569,11
+17_victory,The Curse Is Broken,Victoria final,NTSC,144,817,13.617,False,2139,11
+18_ending,Neon Sunrise Beyond the Tent,Final / créditos synthwave,NTSC,112,5160,86.0,False,15802,11
+19_secret,A Ticket From Another Dimension,Secreto / bonus,NTSC,156,202,3.367,False,504,11
+00_title_jingle,Step Right In!,Arranque / logotipo,PAL,156,168,3.36,False,437,11
+01_title,Welcome to the Cursed Circus,Menú principal,PAL,148,1946,38.92,True,5517,11
+02_stage1,Smile or Die,Fase 1 — La gran carpa maldita,PAL,168,2286,45.72,True,6891,11
+03_boss1,Crack of the Infernal Whip,"Bafomet, Rey Domador",PAL,182,1582,31.64,True,6432,11
+04_stage2,Hellbound Express,Fase 2 — El tren de los condenados,PAL,184,2087,41.74,True,8229,11
+05_boss2,Teeth on the Tracks,Locomotora Carnívora,PAL,196,1469,29.38,True,5969,11
+06_stage3,Everybody Laugh!,Fase 3 — La feria de las pesadillas,PAL,160,2400,48.0,True,6848,11
+07_boss3,The Last Laugh,"Grin, Rey Payaso",PAL,188,1532,30.64,True,4965,11
+08_stage4,Above the Burning Big Top,Fase 4 — El circo de las alturas,PAL,164,2341,46.82,True,8378,11
+09_boss4,The Guillotine March,El Gran Verdugo,PAL,174,1655,33.1,True,6691,11
+10_stage5,Through the Laughing Void,Fase 5 — El circo dimensional,PAL,180,2133,42.66,True,7859,11
+11_boss5,OCTOKING — The Abyss Has Teeth,"Jefe final: OCTOKING, Rey del Abismo",PAL,192,2000,40.0,True,8291,11
+12_boss_warning,Something Wicked Comes,Aviso de jefe,PAL,150,174,3.48,False,377,11
+13_stage_clear,Another Act Survived,Jefe derrotado / fase superada,PAL,164,307,6.14,False,865,11
+14_next_stage,On With the Show!,Cartel de fase siguiente,PAL,180,214,4.28,False,616,11
+15_game_over,No More Applause,Game over,PAL,112,443,8.86,False,1069,11
+16_continue,One Last Ticket,Continue / cuenta atrás,PAL,144,667,13.34,True,1244,11
+17_victory,The Curse Is Broken,Victoria final,PAL,144,681,13.62,False,1827,11
+18_ending,Neon Sunrise Beyond the Tent,Final / créditos synthwave,PAL,112,4300,86.0,False,14158,11
+19_secret,A Ticket From Another Dimension,Secreto / bonus,PAL,156,168,3.36,False,438,11

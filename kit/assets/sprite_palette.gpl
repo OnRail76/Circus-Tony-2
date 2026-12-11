@@ -1,0 +1,20 @@
+GIMP Palette
+Name: Circus Tony 2 SMS
+Columns: 8
+#
+0 0 0  index 0
+0 0 85  index 1
+85 0 170  index 2
+170 0 0  index 3
+255 85 0  index 4
+255 255 0  index 5
+255 170 85  index 6
+255 255 255  index 7
+85 85 85  index 8
+0 85 255  index 9
+0 255 255  index 10
+0 170 0  index 11
+170 255 0  index 12
+255 0 170  index 13
+85 85 0  index 14
+170 170 255  index 15

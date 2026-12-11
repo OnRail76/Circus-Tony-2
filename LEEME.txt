@@ -1,0 +1,180 @@
+CIRCUS TONY 2: THE CURSED CIRCUS  -  Sega Master System  -  V1.0 (versión cerrada: actos 1 a 5)
+© 2026 Tony C. Ware
+=============================================================
+
+ROM: ct2_v1.0.sms (512 KB, mapper Sega, cabecera "TMR SEGA" con suma de control válida).
+Probada en el emulador de pruebas incluido (NTSC). Debería funcionar en Emulicious, MEKA,
+Kega Fusion, Genesis Plus GX o un flashcart.
+
+DOCUMENTACIÓN
+  CIRCUS_TONY_2_GDD_V1.0.pdf  biblia de diseño ilustrada con la memoria del proyecto y las
+                              instrucciones del banco de trabajo (la carátula, a toda página)
+  atlas/                      láminas: carátula, título, héroes, sprites de cada acto, jefes,
+                              mapas completos de los cinco actos e ilustración final
+  doc/capturas/               capturas usadas en el documento
+  Regenerar el PDF: python3 tools/make_gdd.py CIRCUS_TONY_2_GDD_V1.0.pdf doc/capturas atlas atlas/caratula.png
+
+CONTENIDO (HITO A DEL GDD)
+  Título propio (logotipo dibujado para Master System, bombillas que parpadean, Tony y Zak),
+  con su melodía en bucle desde el primer momento (sin jingle de arranque).
+  1 o 2 jugadores simultáneos (Tony y Zak; el segundo héroe se llamaba Lola en el GDD V02;
+  en el kit sus fotogramas siguen con el prefijo lola_), NORMAL / HARDCORE.
+  ACTO 1: LA GRAN CARPA MALDITA, completo:
+   A  Entrada y graderío: duendes por ambos lados, plataformas, globo con cápsula R
+   B  La pista: aros de fuego (saltar por encima o por el hueco: +500), leones, cápsula B
+   C  Las jaulas: duendes fusileros sobre los carromatos, cañones, cápsulas S, L y 1
+   D  Pista principal: MINIJEFE CAÑÓN DOBLE (bloquea la cámara), cápsulas G y medalla
+   BAFOMET, REY DOMADOR: 104 de vida (151 a dos jugadores), tres actos:
+     1  latigazo a ras de suelo avisado por el brazo (saltar) + bola de fuego
+     2  leones de sombra y balas en arco (disparar al rostro)
+     3  ojos rojos: alterna latigazo bajo y proyectiles altos (agacharse)
+  ACTO 2: EL TREN DE LOS CONDENADOS (scroll forzado: la cámara avanza sola y empuja):
+   A  Vagones de pasajeros por dentro: asientos y portaequipajes como plataformas,
+      payasos que lanzan bombas (rebotan en techo y suelo), cápsulas en globos
+   B  Techos de los vagones con huecos entre coches: murciélagos en vuelo y postes de
+      señales (aviso y viga a media altura: cuerpo a tierra para pasar)
+   C  Plataformas y vagón jaula: zancudos, cañones, generadores
+   D  Ténder y locomotora: MINIJEFE TORRETA (bloquea la cámara)
+   LA LOCOMOTORA INFERNAL (128 de vida, 186 a dos), tres actos:
+     1  humo y disparo frontal: disparar al ojo del faro
+     2  bombas en arco y luego la mandíbula abierta 1 s: solo entonces es vulnerable
+     3  barrido de fuego por el suelo con un hueco marcado (WARN) + dos disparos altos
+  ACTO 3: LA FERIA DE LAS PESADILLAS:
+   A  Casetas de feria: toldos y mostradores como plataformas, payasos y duendes, cápsula S
+   B  Carruseles sobre fosos: plataformas que suben y bajan en tres alturas, globos, cápsulas R y B
+   C  Casa de los espejos: dobles decorativos (paleta apagada, sin colisión), marionetas que bajan
+      del techo cuando pasas por debajo, fusileros en las repisas, cápsula L
+   D  Sala de la risa: MINIJEFE MARIONETA GIGANTE (26; disparar a la cabeza en diagonal); al caer
+      se borra del escenario
+   GRIN, REY PAYASO (139 / 202):
+     1  guantes por raíles con 30 ticks de aviso: el bajo se salta, el medio se esquiva agachado
+     2  globos bomba que bajan despacio (se pueden reventar) y abanico de balas desde la boca
+     3  (< 30%) risa: dos guantes rápidos por el mismo rail desde los dos lados; el otro es seguro
+  ACTO 4: EL CIRCO DE LAS ALTURAS:
+   A  Subida por plataformas de acero escalonadas, duendes zancudos
+   B  Trapecios sobre el vacío: barras que van y vienen (te agarras solo al tocarlas; 2 suelta), cápsula R
+   C  Pasarelas sobre el abismo: cañones y murciélagos, cápsula B
+   D  La cúpula: MINIJEFE DOS CUCHILLAS (15 + 15): péndulos que pasan a la altura del pecho
+   EL GRAN VERDUGO (162 / 235):
+     1  cuchillas que caen donde marca una sombra; el cráneo es vulnerable
+     2  barrido de alas a ras de suelo con hueco central y abanico de balas
+     3  (< 35%) dos péndulos alternos (agacharse); el tórax solo es vulnerable 50 ticks en cada uno
+  ACTO 5: EL CIRCO DIMENSIONAL:
+   A  El portal: octolings que persiguen y ruedas de fuego, cápsula S
+   B  Plataformas flotantes (32 px) fijas en su sitio que suben y bajan a distintas alturas y
+      velocidades; islotes de descanso, algún octoling y murciélago para molestar; cápsula L
+   C  Último desfile (payasos, duendes, cañones, murciélagos, octolings, ruedas) y MINIJEFE
+      MÁSCARA ABISMAL (32)
+   OCTOKING, REY DEL ABISMO (96x80, 232 / 255):
+     1  tentáculos que salen del suelo tras una señal; los ojos son vulnerables mientras están fuera
+     2  ojos activos: disparos curvos y octolings (máximo 2)
+     3  (< 40%) corona agrietada: la boca se abre 55 ticks con ráfaga radial; alterna con tentáculos
+  FINAL: texto de cierre con la música ENDING; con 1 o 2 (a partir de 3 s) pasa a la ilustración
+  final de Tony y Zak, que sigue con la misma música; tras 3 s, 1 o 2 vuelve al título.
+  Acto superado (bonus 10000) y paso al siguiente; tras el acto 5, el final, GAME OVER y CONTINUAR (3 créditos;
+  ninguno en HARDCORE). Banda sonora completa CT2-PSG integrada.
+
+CONTROLES
+  Cruceta      mover; arriba/diagonales apuntan (8 direcciones); abajo en el suelo = cuerpo a tierra
+  Abajo+lado   correr apuntando en diagonal hacia abajo; en el aire, abajo dispara hacia abajo
+  Botón 1      disparo (mantener = continuo)
+  Botón 2      salto (más alto cuanto más se mantiene); abajo + 2 sobre una plataforma: dejarse caer
+               trapecio: al tocar la barra en el aire te agarras solo; colgado se apunta y
+               dispara; 2 suelta con salto (abajo + 2: se deja caer)
+  PAUSE        pausa
+  Título: izquierda/derecha = 1 o 2 jugadores, botón 2 = dificultad, botón 1 = empezar
+  2 jugadores: el que se queda sin vidas puede volver pulsando 1 si quedan créditos.
+
+CAMBIOS DE LA V0.5
+  - Cuerpo a tierra: el arma conserva el cañón largo (y las balas salen desde su punta).
+  - Abanico (S): dos ráfagas a la vez y más cadencia (9 fotogramas en vez de 14).
+  - Jefes: en su ventana de vulnerabilidad todo el cuerpo recibe daño; a cambio, un 45% más de vida.
+  - Barridos a ras de suelo (látigo de Bafomet, fuego de la locomotora, alas del Verdugo): se paran
+    5 columnas antes del borde izquierdo; esa franja es siempre segura.
+  - Fusileros del acto 3 con sus gráficos correctos; espejos más oscuros para que se distingan.
+  - Trapecios: agarre automático.
+  - Lanzagranadas (G) rehecho como arma pesada; el truco de invencible incluye selector de acto.
+  - Acto 5: fuera los portales; plataformas flotantes fijas que suben y bajan a distinto ritmo.
+  - Marcador: franja izquierda en el color del marcador y récord pegado a la derecha.
+  - Textos: centrados al píxel en las pantallas de texto y en el título (las líneas impares se
+    componen con letras desplazadas 4 px); los mensajes del juego, sobre las 31 columnas visibles.
+
+ARMAS (cápsulas en globos: dispárales para soltarlas)
+  N carabina | R ráfaga | S abanico (3 balas, dos ráfagas a la vez) | L láser (daño 3, atraviesa 2) | G lanzagranadas
+  G: tiro tenso en las 8 direcciones, dos granadas a la vez (14 fotogramas entre disparos);
+     estalla al tocar enemigo, jefe o escenario: 40 px de radio, daño 4 a todo lo que pille y borra
+     las balas enemigas cercanas. Contra un jefe vulnerable basta con estallar junto a su cuerpo.
+  B escudo de un impacto (+ en el marcador) | 1 vida extra | medalla 500
+  Al morir se vuelve a N. Vida extra a 20000 y cada 40000 (máximo 9).
+
+TRUCOS (en el título)
+  ABAJO, ABAJO, 1     modo invencible con selector de acto: sale "INVENCIBLE - ACTO n";
+                      ARRIBA/ABAJO cambian el acto (1-5) y 1 empieza
+  ARRIBA x3           selector de acto (cada ARRIBA más cambia 1-5)
+
+CONSTRUIR
+  sh build.sh       (Python 3 con Pillow)
+   tools/make_assets.py   heroes, sprites (comunes + juego por acto), fuente y las fases
+   tools/stage1.py        dibujo del escenario, recorrido y enemigos del acto 1
+   tools/stage2.py        ídem acto 2 (tren nocturno, ruedas y vías animadas, túnel del jefe)
+   tools/stage3.py-5.py   actos 3, 4 y 5;  tools/stagekit.py utilidades comunes de dibujo
+   tools/levelkit.py      formato del banco de fase (mapa 256x22, bloques, apariciones, jefe)
+   tools/kit.py           lectura del paquete gráfico (manifest.json + atlas)
+   tools/make_title.py    pantalla de título
+   tools/make_sound.py    tabla de la banda sonora y efectos de sonido
+   tools/z80asm.py        ensamblador Z80 propio (del proyecto HK98)
+   tools/fix_header.py    suma de control
+  src/   main, lib, sound, hud, level, player, bullets, ents, boss
+  kit/   paquete gráfico V0.2 y GDD; kit/ending ilustración final (448 patrones, banco 20);  music/ banda sonora (bancos NTSC y PAL, README original)
+
+  Bancos de ROM (512 KB): 0-1 código | 2 título | 3-5 Tony y Zak | 6-7 actos 1-2 | 8-14 música (NTSC)
+                | 15 y 19 juegos de sprites por acto | 16-18 actos 3-5 | 20 ilustración final
+
+TÉCNICA
+  Héroes de 24x24 con 70 fotogramas cada uno (incluido colgado del trapecio); se sube a VRAM solo el fotograma que cambia
+  (9 tiles por jugador, uno por VBlank). Resto de sprites deduplicados (184 de 192 tiles).
+  Jefes genéricos (tabla de definición por acto) dibujados en el tilemap con la paleta de
+  sprites; poses por parches. En el acto 2 los tiles del jefe se cargan al llegar al túnel
+  (4 por VBlank) porque la fase usa los 176 tiles de fondo; desde el acto 2 todos los jefes se
+  cargan así y lo que queda detrás de ellos se repone desde el mapa de la arena. El color 0 de los
+  sprites toma el del fondo de cada arena. Tiles animados (ruedas, vías). Plataformas móviles y
+  trapecios son entidades con las que el jugador colisiona por arriba.
+  Jugadores y balas enemigas siempre primero en la tabla de sprites; el resto rota para que el
+  parpadeo con más de 8 sprites por línea se reparta y nunca haya una bala enemiga invisible.
+  Música: reproductor propio del formato CT2-PSG v1 con arbitraje de canales para los efectos
+  (la música sigue escribiendo en una sombra y se restaura al acabar cada efecto).
+
+EMULADOR DE PRUEBAS (emu/)
+  gcc -O2 -o smsemu sms.c z80.c
+  smsemu rom.sms --frames N --input guion.txt --shot a,b --wav audio.wav [--pal]
+  Guion: "desde hasta botones" con U D L R 1 2 P (mando 1) y u d l r x y (mando 2).
+  Informa de CPU, escrituras VRAM fuera de tiempo y líneas con más de 8 sprites.
+  tools/playtest.py lanza partidas guionizadas y monta capturas.
+
+RENDIMIENTO (V0.2)
+  La V0.1 perdía fotogramas a menudo (con dos jugadores, el 38%). En la V0.2, medido en el
+  emulador de pruebas con partidas guionizadas: unos 0-15 de 2560 fotogramas con 1 jugador y
+  alrededor del 3% con 2 jugadores en las escenas más cargadas (los dos héroes, aro, león,
+  fusilero, cañón, globo y seis balas a la vez).
+  Cambios: dibujo de sprites con punteros y camino rápido sin recorte; cajas de impacto de los
+  enemigos calculadas una vez por fotograma en una lista compacta; balas dibujadas directamente
+  (1 tile) con su x de pantalla guardada; consulta del mapa más ligera; suelo comprobado solo al
+  cambiar de columna; puntería de fusileros y cañones cada 8 fotogramas; choques de cada
+  jugador en fotogramas alternos con 2 jugadores; copias a VRAM con OUTI desenrollados.
+  Acto 2 (V0.3): 0 de 5560 fotogramas perdidos con 1 jugador; 27 de 4560 (0,6%) con 2.
+  Actos 3-5 (V0.4): 0 perdidos con 1 jugador en los actos 3 y 5 y contra Octoking (3500 fotogramas
+  cada uno); acto 4 con dos jugadores: 6 de 3500 (0,2%).
+  Medir: PROFILE=perfil.txt emu/smsemu rom --input guion.txt ; python3 tools/profile.py perfil.txt
+         FRAMELOG=fotogramas.txt (CPU por fotograma)
+
+PENDIENTE / LÍMITES CONOCIDOS
+  - Acto 4: el GDD pide scroll vertical en el tramo de los trapecios; aquí el ascenso es por tramos
+    escalonados con scroll horizontal. Tampoco hay redes de seguridad: caer al vacío cuesta una vida.
+  - Jefes 3-5 dibujados con tiles: al cambiar de pose se redibujan fila a fila (8-10 fotogramas).
+  - Los actos 3-5 se han probado con partidas automáticas (invencible) y alterando la vida de los
+    jefes en el emulador; falta ajustar la dificultad jugando a mano.
+  - Solo NTSC (60 Hz). En una consola PAL todo irá un 17% más lento; los bancos PAL de la
+    música están incluidos para una versión PAL o con detección de región (ROM de 512 KB).
+  - Con dos jugadores y muchos enemigos en la misma altura hay parpadeo (máximo medido: 9
+    sprites en una línea).
+  - Sin prueba en consola real ni escucha humana de la mezcla música/efectos.
